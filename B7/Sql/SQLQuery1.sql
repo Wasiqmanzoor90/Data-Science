@@ -164,3 +164,61 @@ where id = 4
 
 
 
+
+
+/*
+Constraints are rules that are applied to a table
+1. Primary key --uniquelt identifies each row in table
+2. Not null  -- null values are not allowed
+3. unique ---dont allow repeated value
+4. Default ---pre defined
+5. check ---it checks the condition
+6. foreig key --stablish relation between two or more tables
+*/
+
+drop table employe
+
+use ilsdb
+
+create table employe
+(
+id int primary key,
+Name varchar(30) not null,
+email varchar(40) unique,
+adress varchar(50) default 'sxr',
+age int check(age>=18)
+)
+
+
+--primary key error
+insert into employe(id,name,email,adress,age)
+values(1,'wasiq','w@gmail','BLR',41)
+
+--default
+insert into employe(id,name,email,age)
+values(2,'Ubaid','u@gmail',41)
+
+--unique
+insert into employe(id,name,email,age)
+values(3,'rubaid','u@gmail',31)
+
+
+insert into employe(id,name,email,adress)
+values(4,'hasiq','h@gmail','BLR')
+
+insert into employe(id,email,adress,age)
+values(5,'l@gmail','BLR',41)
+
+
+insert into employe(id,name,email,adress,age)
+values(6,'jasiq','j@gmail',41)
+
+insert into employe(id,name,email,adress,age)
+values(8,'wasiq','k@gmail','BLR',11)
+
+
+insert into employe(id,name)
+values(7,'wasiq')
+select * from employe
+
+
