@@ -103,3 +103,45 @@
 # print(v)
 
 
+#Data-Type is a process which tell us which type of data a particular variable holds
+#int -- it stores numerical value
+#string(str)--- it holds textual data ''
+#float -- itstores deciamal value
+#boolean(bool) :- it holds true/false
+
+# a = 10
+# print(type(a))
+
+# name = 'Kevin'
+# print(type(name))
+
+
+# c = 13.56
+# print(type(c))
+
+# d = True
+# print(type(d))
+
+
+# num = '10'
+# print(type(num))
+
+
+
+
+# a = 10
+# b = 12
+
+# a,b = b,a
+# print(a)
+# print(b)
+
+
+
+
+# a = 'wasiq '
+# print(len(a))
+
+
+b = '1011'
+print(len(b))
