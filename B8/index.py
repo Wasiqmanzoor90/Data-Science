@@ -143,5 +143,28 @@
 # print(len(a))
 
 
-b = '1011'
-print(len(b))
+# b = '1011'
+# print(len(b))
+
+
+
+# a = 'wasiq'
+# print(a.capitalize())
+# print(a.upper())
+
+
+# a = 'wasiq'
+# print(a)
+# b='umair'
+# print(b)
+
+#list is an process which stores multiple items in single variable, it allow duplicate values, it's mutable(Changeble)
+
+#index is an numerical location of an items present in a list
+a = ['wasiq','umair','abdul','',12,90.87,True,'wasiq']
+a[0]='Faheem' #here we update list
+a.append('sahil')  #here we add by value
+a.insert(0,'malik') #here we add by index
+a.remove('sahil')
+a.pop(1)
+print(a)

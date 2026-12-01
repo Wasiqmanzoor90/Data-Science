@@ -186,12 +186,13 @@ id int primary key,
 Name varchar(30) not null,
 email varchar(40) unique,
 adress varchar(50) default 'sxr',
-age int check(age>=18)
+age int check(age>=18),
+salary int
 )
 
 
 --primary key error
-insert into employe(id,name,email,adress,age)
+insert into employe(id,name,email,adress,age, salary)
 values(1,'wasiq','w@gmail','BLR',41)
 
 --default
@@ -222,3 +223,90 @@ values(7,'wasiq')
 select * from employe
 
 
+use ilsdb
+
+
+/*
+clasuses
+1. from
+2. where
+3. order by
+4. group by
+5. top
+6. like
+7. having
+*/
+
+drop table employe
+
+select * from employe
+truncate table employe
+
+
+
+
+INSERT INTO employe (id, name, email, adress, age, salary)
+VALUES
+(1, 'Rahul Sharma', 'rahul@gmail.com', 'Delhi', 25, 35000),
+(2, 'Amit Kumar', 'amit@gmail.com', 'Mumbai', 28, 45000),
+(3, 'Priya Singh', 'priya@gmail.com', 'Bangalore', 24, 30000),
+(4, 'Neha Verma', 'neha@gmail.com', 'Pune', 27, 40000),
+(5, 'Arjun Mehta', 'arjun@gmail.com', 'Jaipur', 30, 55000),
+(6, 'Sneha Gupta', 'sneha@gmail.com', 'Chandigarh', 26, 38000),
+(7, 'Vikram Singh', 'vikram@gmail.com', 'Srinagar', 32, 60000),
+(8, 'Anjali Sharma', 'anjali@gmail.com', 'Hyderabad', 23, 28000),
+(9, 'Rohit Malhotra', 'rohit@gmail.com', 'Chennai', 29, 50000),
+(10, 'Pooja Reddy', 'pooja@gmail.com', 'Kolkata', 25, 32000),
+(11, 'Karan Patel', 'karan@gmail.com', 'Ahmedabad', 35, 75000),
+(12, 'Simran Kaur', 'simran@gmail.com', 'Amritsar', 31, 65000),
+(13, 'Aditya Joshi', 'aditya@gmail.com', 'Dehradun', 22, 25000),
+(14, 'Meera Nair', 'meera@gmail.com', 'Kochi', 28, 42000),
+(15, 'Sahil Khan', 'sahil@gmail.com', 'Srinagar', 26, 48000),
+(16, 'Riya Kapoor', 'riya@gmail.com', 'Noida', 24, 33000),
+(17, 'Manish Yadav', 'manish@gmail.com', 'Lucknow', 33, 58000),
+(18, 'Divya Iyer', 'divya@gmail.com', 'Mysore', 27, 39000),
+(19, 'Farhan Ahmed', 'farhan@gmail.com', 'Jammu', 30, 52000),
+(20, 'Tanya Das', 'tanya@gmail.com', 'Bhopal', 29, 46000)
+
+select * from employe
+
+
+select * from employe
+order by age desc
+
+select * from employe
+where id =11
+
+
+select * from employe
+where age>25
+
+
+select top 2 * from employe
+order by age desc
+
+select top 3 * from employe
+order by salary desc
+
+
+
+select * from employe
+where adress = 'Srinagar' and salary > 10000
+
+
+select * from employe
+where adress = 'Srinagar' or salary > 100000
+
+
+select * from employe
+where salary >30000 and salary<=50000
+
+select * from employe
+where salary between 30000 and 50000
+
+
+select * from employe
+where name like '%a'
+
+select * from employe
+where name like 'k%'
