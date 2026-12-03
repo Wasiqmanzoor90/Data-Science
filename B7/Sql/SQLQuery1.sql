@@ -310,3 +310,47 @@ where name like '%a'
 
 select * from employe
 where name like 'k%'
+
+
+
+use ilsdb
+
+
+select adress from employe
+group by adress
+
+
+
+--Aggegrate
+/*
+1.sum
+2.max
+3. min
+4. count
+5. avg
+*/
+
+select adress, count(*) from employe
+group by adress
+
+
+select max(salary) from employe
+select AVG(salary) from employe
+select min(salary) as minimun_salary from Employe
+
+select * from employe
+where adress = 'Srinagar'
+
+select adress,avg(salary) from employe
+
+select age, sum(salary) from employe
+group by age
+
+
+select adress, sum(salary) from employe
+group by adress
+
+group by adress
+
+
+select * from titanic
