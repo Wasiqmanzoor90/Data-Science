@@ -354,3 +354,45 @@ group by adress
 
 
 select * from titanic
+
+
+
+use ilsdb
+
+
+select * from employe
+
+
+
+
+select  adress, count(*) from employe
+group by adress
+having COUNT(*)>1
+
+
+select  AVG(salary) from employe
+where adress = 'delhi'
+
+
+
+select adress, AVG(salary) from employe
+group by adress
+having AVG(salary)>35000
+
+select adress, sum(salary) from employe
+group by adress
+having sum(salary) >100000
+
+
+select adress, count(*) as no_employ from employe
+group by adress
+order by no_employ desc
+
+
+select AVG(age) from employe
+
+
+select adress, avg(age) from employe
+group by adress
+having AVG(age)>27
+
