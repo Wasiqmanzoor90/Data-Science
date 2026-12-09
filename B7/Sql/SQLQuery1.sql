@@ -187,8 +187,12 @@ Name varchar(30) not null,
 email varchar(40) unique,
 adress varchar(50) default 'sxr',
 age int check(age>=18),
-salary int
+salary int,
+pincode int
 )
+
+
+
 
 
 --primary key error
@@ -272,6 +276,16 @@ select * from employe
 
 
 select * from employe
+
+
+
+alter table employe
+add pincode int
+
+
+update employe
+set pincode = 190001
+where id = 1
 order by age desc
 
 select * from employe
@@ -396,3 +410,312 @@ select adress, avg(age) from employe
 group by adress
 having AVG(age)>27
 
+
+
+
+
+
+use op
+
+
+drop database op
+create database school
+
+
+
+use school
+
+drop database school
+
+use school
+
+
+use ilsdb
+
+
+drop table employe
+
+
+
+
+
+/*
+DDL
+1. CREATE
+2.  ALTER
+3. TRUNCATE
+4 DEOP
+
+
+
+DML
+1. INSERT
+2. UPDATE
+3 DELETE
+4 SELECT
+
+
+
+
+
+CONSTRAINT :- RULES THAT ARE APPLIED TO A TABLE
+1. PRIMARY KEY :- IDENTIFIES EACH ROW IN TABLE 
+2. NOT NULL:- NULL VALUES ARE NOT ALLOWED
+3. UNIQUE :- IT DOESNT ALLOW DUPLICATE VALUES
+4. DEFAULT :-PRE DEFINED
+5. FOREIGN KEY:- IT ESTABLISH REALTION BETWEEN TWO TABLE
+6. CHECK:- IT CHECK THE CONDITION
+
+
+
+
+
+
+
+
+
+CLAUSES 
+1.FROM
+2. WHERE
+3. ORDER BY 
+4. GROUP BY  
+5. TOP 1,2,3
+6. LIKE
+7. HAVING
+
+
+AGGEREGATE
+1.COUNT
+2. SUM
+3. AVG
+4. MIN
+5. MAX
+
+
+
+OP
+AND
+OR
+BETWEEN
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+select * from employe
+
+
+
+
+
+use ilsdb
+
+
+select * from employe
+
+drop table employe
+
+
+
+
+create table department
+(
+
+Deptid int primary key,
+Deptname varchar(30),
+DeptLocation varchar(40)
+)
+
+
+select * from department
+
+
+create table employe
+(
+empid int primary key,
+name varchar(30),
+salary int,
+age int,
+Deptid int,
+foreign key(Deptid) references department(Deptid)
+
+)
+
+
+
+select * from employe
+
+
+
+insert into department(deptid,deptname,DeptLocation)
+values(100,'IT','SXR'),(101,'SALES','BLR'),(102,'HR','DEL')
+
+
+
+
+
+
+
+
+
+
+
+SELECT * FROM department
+
+
+
+INSERT INTO employe (empid, name, salary, age, Deptid)
+VALUES
+(1, 'Wasiq', 45000, 22, 100),
+(2, 'Rahul', 35000, 24, 101),
+(3, 'Amit', 50000, 28, 102),
+(4, 'Priya', 42000, 25, 100),
+(5, 'Neha', 38000, 23, 101),
+(6, 'Arjun', 60000, 30, 102),
+(7, 'Rohit', 32000, 22, 100),
+(8, 'Anjali', 55000, 27, 101),
+(9, 'Vikram', 48000, 29, 102),
+(10, 'Sneha', 40000, 24, 100),
+(11, 'Karan', 65000, 32, 101),
+(12, 'Pooja', 37000, 23, 102),
+(13, 'Aditya', 52000, 26, 100),
+(14, 'Simran', 44000, 25, 101),
+(15, 'Manish', 39000, 27, 102),
+(16, 'Kavita', 58000, 31, 100),
+(17, 'Sahil', 33000, 22, 101),
+(18, 'Ishita', 47000, 26, 102),
+(19, 'Deepak', 62000, 33, 100),
+(20, 'Mehak', 41000, 24, 101),
+(21, 'Farhan', 53000, 28, 102),
+(22, 'Ayesha', 36000, 23, 100),
+(23, 'Nikhil', 49000, 29, 101),
+(24, 'Tanya', 43000, 25, 102),
+(25, 'Harsh', 57000, 30, 100),
+(26, 'Zoya', 34000, 22, 101),
+(27, 'Mohit', 51000, 27, 102),
+(28, 'Riya', 46000, 26, 100),
+(29, 'Sameer', 61000, 32, 101),
+(30, 'Fatima', 39000, 24, 102)
+
+
+
+
+
+
+
+select * from employe
+
+
+select max(salary) from employe
+
+
+--second highest salary
+select max(salary) from employe
+where salary<(select max(salary) from employe)
+
+
+select avg(salary) from employe
+
+
+select name, salary from employe
+where salary <(select AVG(salary) from employe)
+
+
+--employes working in same deprtment as wasiq
+
+select * from employe
+where deptid = (
+select deptid from employe
+where name ='wasiq'
+
+)
+
+
+
+select * from employe
+where deptid =100
+
+
+
+use ilsdb
+
+
+
+
+
+--second largest salary
+select max(salary) from employe
+
+
+select max(salary) from employe
+where salary <(select max(salary) from employe)  --65000
+
+
+
+
+
+select AVG(salary) from employe
+
+
+
+select * from employe
+where salary<(select AVG(salary) from employe)
+
+
+--third largest salary
+
+select max(salary) as thirdlargestsalary from employe
+where salary<(
+select max(salary) from employe
+where salary<(select max(salary) from employe)
+)
+select * from employe
+
+
+
+
+--all employes having same department as wasiq
+
+select * from employe
+where Deptid = (
+
+select Deptid from employe
+where name = 'wasiq'
+
+)
+
+
+
+select deptid , COUNT(*) from employe
+group by Deptid
+
+
+---employes having same salary as wasiq
+
+select * from employe
+where salary = (
+
+select salary from employe
+where name = 'wasiq'
+)
+
+
+
+--highest salary in each department
+
+
+select * from employe e
+where salary =(
+select max(salary) from employe
+where Deptid = e.Deptid
+
+)
