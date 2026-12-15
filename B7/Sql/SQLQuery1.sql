@@ -719,3 +719,101 @@ select max(salary) from employe
 where Deptid = e.Deptid
 
 )
+
+
+
+
+use ilsdb
+
+
+select * from employe e
+where  age>(
+
+select AVG(age) from employe
+where salary > 30000 and 
+e.Deptid=(
+
+select Deptid from employe
+where name = 'wasiq'
+)
+)
+
+
+
+use ilsdb
+
+
+
+
+
+select * from employe
+select * from department
+
+insert into employe(empid,name,salary,age)
+values(31,'Qurat',10000,21),
+(32,'Gazala',20000,29)
+
+insert into department(Deptid,Deptname,DeptLocation)
+values(103,'House help','SXR')
+
+
+
+
+
+--It returns only those column in which condition meets
+select e.name, d.deptname from employe e join  department d
+on e.Deptid = d.Deptid
+
+
+--it returns all data from left side of table
+select e.name, d.deptname from employe e left join department d
+on e.Deptid = d.Deptid
+
+--it returns all data from right side of table
+select e.name, d.deptname from employe e right join department d
+on e.Deptid = d.Deptid
+
+
+select e.name, d.deptname from department d left join  employe e
+on e.Deptid = d.Deptid
+
+
+
+select e.name, d.deptname from department d full outer join  employe e
+on e.Deptid = d.Deptid
+
+use ilsdb
+insert into employe(empid,name,salary,age)
+values(33,'zayeem',10000,21),(34,'suhail',50000,22)
+
+
+select * from employe
+
+select * from department
+
+
+--join is used to retrevie data from diffrent tables
+
+--inner join retreive data on basis of condition
+select e.name, d.deptname from employe e join department d
+on e.Deptid = d.Deptid
+
+
+--Returns all rows from the left table and matched rows from the right.
+select e.name , d.deptname from department d  left join  employe e
+on e.Deptid = d.Deptid
+
+--Returns all rows from the right table and matched rows from the left.
+select e.name, d.deptname from employe e right join department d
+on e.Deptid = d.Deptid
+
+
+--Returns all rows when a match exists in either table.
+select e.name, d.deptname from employe e full outer join department d
+on e.Deptid = d.Deptid
+
+select * from department
+
+insert into department(Deptid,Deptname,DeptLocation)
+values(104,'Finance','SXR')
+
