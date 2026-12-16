@@ -817,3 +817,67 @@ select * from department
 insert into department(Deptid,Deptname,DeptLocation)
 values(104,'Finance','SXR')
 
+
+
+use ilsdb
+
+
+select * from department
+select * from employe
+
+
+
+--Display employee names, salaries and department names of employees earning more than the company's average salary.
+
+select e.name , e.salary , d.deptname from employe e join  department d
+on e.Deptid = d.Deptid where salary>(
+
+select AVG(salary) from employe
+)
+
+
+
+--Q2. Find employees whose salary is greater than the average salary of their own department.
+
+
+select e.name, e.salary,d.deptname from employe e join department d
+on e.Deptid = d.Deptid
+where salary>(
+
+select AVG(e2.salary) from employe e2
+where e.Deptid = e2.Deptid
+
+)
+select * from department
+
+--Q3. Display employees working in the department with the highest average salary.
+select e.name, e.salary,d.deptname from employe e join department d
+on e.Deptid = d.Deptid
+where e.Deptid = (
+
+select top 1 Deptid
+from employe
+group by Deptid
+order by AVG(salary) desc
+
+)
+
+
+
+
+
+--Find employees working in the same department as wasiq.
+
+
+select e.name , d.deptname from employe e join department d
+on e.Deptid = d.Deptid
+where e.Deptid =
+(
+
+select Deptid from employe
+where name ='wasiq'
+
+)
+
+select AVG(salary) from employe
+where Deptid = 102
