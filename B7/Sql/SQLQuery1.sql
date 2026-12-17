@@ -881,3 +881,55 @@ where name ='wasiq'
 
 select AVG(salary) from employe
 where Deptid = 102
+
+
+use ilsdb
+
+
+
+--SQL window functions perform calculations across a set of rows related to the current
+--row without collapsing the rows into a single output. 
+
+
+
+select * from employe
+update employe
+set salary =61000
+where empid = 6
+
+
+select name,AVG(salary) from employe
+group by deptid
+
+--uniquely give row number to each row
+select * , ROW_NUMBER() over(order by salary desc) as rn
+from employe
+
+--skips the iteration
+select * , Rank() over(order by salary desc) as rk
+from employe
+
+--repaet the ieration
+select * , dense_rank() over(order by salary desc) as rk
+from employe
+
+
+
+
+select name , salary, deptid,
+AVG(salary) over (partition by deptid) as avg_sal
+from employe
+
+
+
+select name , salary, deptid,
+sum(salary) over (partition by deptid) as sum_sal
+from employe
+
+
+
+
+select name , salary, deptid,
+AVG(salary) over (partition by deptid) as avg_sal,
+sum(salary) over (partition by deptid) as sum_sal
+from employe
