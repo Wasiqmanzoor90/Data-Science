@@ -933,3 +933,69 @@ select name , salary, deptid,
 AVG(salary) over (partition by deptid) as avg_sal,
 sum(salary) over (partition by deptid) as sum_sal
 from employe
+
+
+
+use ilsdb
+
+
+
+
+select deptid, AVG(salary) from employe
+group by deptid
+
+
+
+select * , ROW_NUMBER() over(order by salary desc) as rn
+from employe
+
+
+
+
+select * , rank() over(order by salary desc) as rn
+from employe
+
+
+select * , dense_rank() over(order by salary desc) as rn
+from employe
+
+
+
+select deptid , avg(salary) from employe
+group by Deptid
+
+
+
+select name , salary, deptid,
+AVG(salary) over (partition by deptid) as avg_sal
+from employe
+
+
+
+
+select name , salary, deptid,
+sum(salary) over(partition by deptid)  as total_exp,
+avg(salary) over(partition by deptid) as avg_sal
+from employe
+
+--diifrence between employee salary and department average
+
+
+select name , salary, deptid,
+avg(salary) over(partition by deptid) as avg_sal,
+salary -AVG(salary) over(partition by deptid) as diffrence
+from employe
+
+
+--lage gives previous vale
+select empid,name, deptid,salary,
+lag(salary,1) over (partition by deptid order by salary desc) as previous_sal
+from employe
+
+
+
+--lead give up forward balue
+select empid,name, deptid,salary,
+lead(salary,1) over (partition by deptid order by salary desc) as next_sal
+from employe
+
