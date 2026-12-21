@@ -999,3 +999,148 @@ select empid,name, deptid,salary,
 lead(salary,1) over (partition by deptid order by salary desc) as next_sal
 from employe
 
+
+
+
+use ilsdb
+--CTE--
+Select * from employe
+where empid =1
+
+
+
+with allnext as(
+select empid,name, deptid,salary,
+lead(salary,1) over (partition by deptid order by salary desc) as next_sal
+from employe
+)
+select * from allnext
+
+
+
+with id1employ as
+(
+
+select * from employe
+where empid = 1
+
+)
+select * from id1employ
+
+
+
+
+create view windowsq as
+(
+select empid,name, deptid,salary,
+lead(salary,1) over (partition by deptid order by salary desc) as next_sal
+from employe
+)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+select * from windowsq
+
+
+
+
+
+
+
+
+
+update
+insert
+create
+drop
+n....
+
+
+
+
+CREATE VIEW secondlar AS
+SELECT MAX(salary) AS secondlargest
+FROM employe
+WHERE salary < (SELECT MAX(salary) FROM employe)
+
+
+
+
+
+
+
+
+select * from secondlar
+
+
+
+
+
+alter view secondlar as
+SELECT MAX(salary) AS Thirdlargest
+FROM employe
+WHERE salary < (SELECT MAX(salary) FROM employe
+where salary< (SELECT MAX(salary) FROM employe)
+
+)
+
+
+
+
+drop view secondlar
+
+
+
+
+
+
+
+select * from secondlar
+
+
+create view diifrence as
+select name , salary, deptid,
+avg(salary) over(partition by deptid) as avg_sal,
+salary -AVG(salary) over(partition by deptid) as diffrence
+from employe
+
+
+
+
+select * from diifrence
+
+
+
+create view high as
+select e.name, e.salary,d.deptname from employe e join department d
+on e.Deptid = d.Deptid
+where e.Deptid = (
+
+select top 1 Deptid
+from employe
+group by Deptid
+order by AVG(salary) desc
+
+)
+
+
+
+
+
+
+
+select * from high
