@@ -989,7 +989,9 @@ from employe
 
 --lage gives previous vale
 select empid,name, deptid,salary,
-lag(salary,1) over (partition by deptid order by salary desc) as previous_sal
+lag(salary,1) over (p
+
+artition by deptid order by salary desc) as previous_sal
 from employe
 
 
@@ -1144,3 +1146,160 @@ order by AVG(salary) desc
 
 
 select * from high
+
+
+
+
+
+use ilsdb
+
+
+--Highest salary in each department
+
+
+select * from employe e
+where salary=(
+select max(salary) from employe
+where Deptid = e.Deptid
+
+)
+select * from employe
+select * from department
+
+
+select e.name , d.deptname from employe e join department d
+on e.deptid = d.deptid
+
+
+select max(salary) from employe
+
+
+
+
+select top 1 *from employe
+order by salary desc
+
+
+
+
+use ilsdb
+
+
+--Common table expression(CTE)
+
+with sal as
+(
+
+
+select top 1 *from employe
+order by salary desc
+
+)
+select * from sal
+
+
+
+create view topsal as
+
+select top 1 *from employe
+order by salary desc
+
+alter view topsal as
+
+select top 2 *from employe
+order by salary desc
+
+
+drop view topsal
+
+
+select * from topsal
+
+
+/*
+A stored procedure is a saved, precompiled block of SQL code stored directly inside a 
+database that you can execute repeatedly like a function. Instead of rewriting the same 
+complex queries over and over, you save the logic once and call it by name.
+*/
+
+create procedure gettalldet
+as
+begin
+select * from employe
+end
+
+
+gettalldet
+
+
+create procedure getemploybyid
+@id int
+as
+begin
+select * from employe
+where empid = @id
+end
+
+
+getemploybyid @id = 10
+
+getemploybyid 11
+
+
+
+create procedure getemploybyname
+@name varchar(30)
+as
+begin
+select * from employe
+where name = @name
+end
+
+
+getemploybyname 'wasiq'
+
+
+
+
+
+alter procedure getemploybyname
+@id int,
+@name varchar(30)
+as
+begin
+select * from employe
+where name =@name and empid = @id
+end
+
+
+
+getemploybyname 11,'wasiq'
+
+
+
+
+create procedure inserdata
+@id int,
+@name varchar(40),
+@salary int,
+@age int,
+@deptid int
+as begin
+insert into employe(empid,name,salary,age,Deptid)
+values(@id,@name,@salary,@age,@deptid)
+end
+
+
+
+inserdata 35,'zayeem',1000,21,101
+
+
+--sql server has its own stored procedure
+sp_help 'employe'
+
+sp_tables
+
+sp_rename 'employe' ,'employee'
+
+
+select * from employee
