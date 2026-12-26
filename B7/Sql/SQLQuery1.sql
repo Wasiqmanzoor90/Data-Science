@@ -1303,3 +1303,86 @@ sp_rename 'employe' ,'employee'
 
 
 select * from employee
+
+
+use ilsdb
+
+
+--Database  system related stored procedure
+
+sp_helpdb   --display information about database
+
+sp_databases --list available of databases
+
+
+sp_helpfile  --display database file operation
+
+
+sp_renamedb 'ilsdb', 'ilsdb1'   --rename database name
+
+
+
+--Table relation stored procedure
+sp_help --display all the information about database object
+
+sp_tables  --list of tables
+
+sp_columns 'employee'  --display column information
+
+sp_helpindex 'employee'  --dispplay index of an table
+
+sp_helpconstraint 'employee'  --display constraints of an table
+
+sp_depends 'employee'
+
+sp_pkeys 'employee'
+
+sp_fkeys 'Department'
+
+
+--Server realated sp
+sp_helpserver
+
+sp_server_info
+
+sp_who
+
+sp_monitor
+
+
+
+--important sp that we should also know
+sp_helptext 'getemploybyid'  --display all information about sp and views
+
+
+
+
+
+
+create table student
+(
+id int primary key,
+name varchar(30) not null,
+email varchar(30) unique,
+age int check(age>18),
+adress varchar(40) default 'SXR'
+)
+
+select * from student
+
+alter table student
+drop constraint UQ__student__AB6E6164B536899E
+
+alter table student
+drop column 
+
+sp_rename 'student.adress', 'city'
+
+select* from student
+
+sp_helpconstraint 'student'
+
+drop table student
+
+
+
