@@ -1386,3 +1386,35 @@ drop table student
 
 
 
+
+
+
+
+use ilsdb1
+
+
+--highest salary in each dept
+
+
+select e.name, e.salary, d.deptname from employee e join department d 
+on e.deptid = d.deptid
+where e.salary=
+(
+select MAX(salary) from employee
+where Deptid = e.Deptid
+)
+order by salary desc
+
+
+
+
+
+
+select name,salary from employee e
+where salary=(
+select MAX(salary) from employee
+where Deptid = e.Deptid
+)
+
+
+
