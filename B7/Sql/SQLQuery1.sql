@@ -1417,4 +1417,65 @@ where Deptid = e.Deptid
 )
 
 
+use ilsdb1
+select * from employee
+
+insert into employee(empid,name,salary,age,Deptid)
+values(38,'Gazal',10000,24,101)
+
+
+--Trigger is a database object that automatically get executed in response
+--Triggers with DML
+
+
+create trigger inrt_trg
+on employee
+after insert
+as begin
+print('yor data inserted sucessfullt')
+end
+
+
+
+
+create trigger del_trg
+on employee
+after delete
+as begin
+print('This row is deleted sucessfully')
+end
+
+
+
+delete from employee
+where empid = 38
+
+
+alter trigger inrt_trg
+on employee
+after update
+as begin
+print('You updated this row sucessfully')
+end
+
+update employee
+set name = 'Madeeha'
+where empid = 36
+
+
+
+drop trigger upd_trg
+
+sp_rename 'inrt_trg','upd_trg'
+
+
+
+
+
+
+
+
+
+
+
 
