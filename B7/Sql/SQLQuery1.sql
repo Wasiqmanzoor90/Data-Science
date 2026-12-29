@@ -1470,12 +1470,50 @@ sp_rename 'inrt_trg','upd_trg'
 
 
 
+use ilsdb1
 
 
+--Transactions
+--In SQL Server, a transaction is a group of database operations treated as a
+--single, all-or-nothing unit of work. Either every single step in the group succeeds, or none of them happen at all.
+/*
+COMMIT permanently saves all changes made in the transaction,
+while ROLLBACK undoes them and restores the database to its previous state
+*/
+select * from employee
 
 
+update employee
+set name = 'Faheem'
+where empid = 38
 
 
+create table account
+(
+acntid int,
+holdername varchar(40),
+Balance int
 
+)
+
+insert into account values(1,'wasiq',1000),(2,'Madeeha',5000)
+
+
+select * from account
+
+begin transaction 
+begin try
+update account set Balance =Balance - 1500 where acntid = 3
+--
+--
+--
+--
+--
+update account set Balance =Balance + 500 where acntid = 2
+commit
+end try
+begin catch
+rollback
+end catch
 
 
