@@ -1517,3 +1517,36 @@ rollback
 end catch
 
 
+
+
+
+use ilsdb1
+
+/*
+ACID
+In Microsoft SQL Server, ACID stands for Atomicity, Consistency,
+Isolation, and Durability—the four core properties that guarantee database transactions 
+are processed reliably.
+
+1.A--- ATOMICITY (All or nothing)
+2.C---CONSISTENCY (Valid state to valid state)
+3.I---ISOLATION (Independent Execution)
+4.D---DURABILTY (Permanent Storage)
+
+An index in SQL Server is an on-disk data structure (typically organized
+as a B-Tree) associated with a table or view that speeds up data 
+retrieval by allowing the database engine to locate rows quickly without scanning the entire tabl
+*/
+
+
+
+
+sp_helpindex 'employee'
+
+
+create  nonclustered index idx_name
+on employee(name)
+
+drop index idx_name on employee
+
+
